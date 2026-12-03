@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/tttt/Documents/GitHub/bugsmith/backend/tests/fixtures/scripts/zero_division.py", line 7, in <module>
+    handler()
+    ~~~~~~~^^
+  File "/Users/tttt/Documents/GitHub/bugsmith/backend/tests/fixtures/scripts/zero_division.py", line 5, in handler
+    return compute(10, 0)
+  File "/Users/tttt/Documents/GitHub/bugsmith/backend/tests/fixtures/scripts/zero_division.py", line 2, in compute
+    return a / b
+           ~~^~~
+ZeroDivisionError: division by zero

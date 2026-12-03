@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/Users/tttt/Documents/GitHub/bugsmith/backend/tests/fixtures/scripts/chained.py", line 3, in parse
+    return int(value)
+ValueError: invalid literal for int() with base 10: 'abc'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/tttt/Documents/GitHub/bugsmith/backend/tests/fixtures/scripts/chained.py", line 7, in <module>
+    parse("abc")
+    ~~~~~^^^^^^^
+  File "/Users/tttt/Documents/GitHub/bugsmith/backend/tests/fixtures/scripts/chained.py", line 5, in parse
+    raise RuntimeError("could not parse config value")
+RuntimeError: could not parse config value

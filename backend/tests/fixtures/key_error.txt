@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/tttt/Documents/GitHub/bugsmith/backend/tests/fixtures/scripts/key_error.py", line 10, in <module>
+    main()
+    ~~~~^^
+  File "/Users/tttt/Documents/GitHub/bugsmith/backend/tests/fixtures/scripts/key_error.py", line 8, in main
+    return load({"user": {}})
+  File "/Users/tttt/Documents/GitHub/bugsmith/backend/tests/fixtures/scripts/key_error.py", line 5, in load
+    return get_user(data)
+  File "/Users/tttt/Documents/GitHub/bugsmith/backend/tests/fixtures/scripts/key_error.py", line 2, in get_user
+    return data["user"]["name"]
+           ~~~~~~~~~~~~^^^^^^^^
+KeyError: 'name'
