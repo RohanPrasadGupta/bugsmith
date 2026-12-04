@@ -3,9 +3,7 @@ import re
 from app.schemas.trace import ParsedTrace, StackFrame
 
 TRACEBACK_HEADER = "Traceback (most recent call last):"
-FRAME_RE = re.compile(
-    r'^File "(?P<file>.+)", line (?P<line>\d+), in (?P<function>.+)$'
-)
+FRAME_RE = re.compile(r'^File "(?P<file>.+)", line (?P<line>\d+), in (?P<function>.+)$')
 
 
 def _is_caret_line(line: str) -> bool:

@@ -13,9 +13,7 @@ def get_llm(
 
     if settings.LLM_PROVIDER == "ollama":
         return ChatOllama(
-            model=model, 
-            temperature=temperature, 
-            base_url=settings.OLLAMA_BASE_URL
+            model=model, temperature=temperature, base_url=settings.OLLAMA_BASE_URL
         )
 
     elif settings.LLM_PROVIDER == "anthropic":

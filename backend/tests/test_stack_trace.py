@@ -5,8 +5,10 @@ from app.tools.stack_trace import parse_stack_trace
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
+
 def load(name: str) -> str:
     return (FIXTURES / name).read_text()
+
 
 def test_zero_division():
     trace = parse_stack_trace(load("zero_division.txt"))
@@ -16,12 +18,13 @@ def test_zero_division():
 
     first = trace.frames[0]
     assert first.function == "<module>"
-    assert first.code == "handler()"      # catches the caret trap
+    assert first.code == "handler()"  # catches the caret trap
 
     last = trace.frames[-1]
     assert last.function == "compute"
     assert last.line == 2
     assert last.code == "return a / b"
+
 
 def test_key_error():
     trace = parse_stack_trace(load("key_error.txt"))
@@ -33,6 +36,7 @@ def test_key_error():
     assert last.line == 2
     assert last.code == 'return data["user"]["name"]'
 
+
 def test_chained_uses_last_traceback():
     trace = parse_stack_trace(load("chained.txt"))
     assert trace.error_type == "RuntimeError"
@@ -42,6 +46,7 @@ def test_chained_uses_last_traceback():
     last = trace.frames[-1]
     assert last.function == "parse"
     assert last.line == 5
+
 
 def test_garbage_raises():
     with pytest.raises(ValueError):

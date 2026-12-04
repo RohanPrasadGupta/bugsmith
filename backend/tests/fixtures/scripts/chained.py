@@ -4,4 +4,5 @@ def parse(value):
     except ValueError:
         raise RuntimeError("could not parse config value")
 
+
 parse("abc")
