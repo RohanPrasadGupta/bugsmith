@@ -97,7 +97,6 @@ def test_oversize_file_rejected(repo):
     with pytest.raises(ValueError, match="too large"):
         read_repo_file(repo, "big.txt", max_bytes=100)
 
-
 def test_line_cap_truncates_with_marker(repo):
     write(repo, "long.txt", "\n".join(f"line{i}" for i in range(1, 11)))
     lines = read_repo_file(repo, "long.txt", max_lines=3).splitlines()
